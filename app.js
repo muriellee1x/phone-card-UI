@@ -19,7 +19,7 @@ const VFOV = 2 * Math.atan(GEN_CY / (GEN_FY * (FOCAL_PARAM / GEN_FOCAL))) * 180 
 const SPLAT_SCALE = 1.5;
 
 // ========== Orbit / interaction constants ==========
-const MAX_ORBIT = 5 * Math.PI / 180;
+const MAX_ORBIT = 8 * Math.PI / 180;
 const DAMP = 0.12;
 const TOUCH_SENS = 0.003;
 const GYRO_SENS = 0.5;
