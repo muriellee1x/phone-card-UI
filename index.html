@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>3DGS Card Viewer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: #000;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    #app {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 10vh;
+    }
+
+    #card {
+      width: min(85vw, calc(90vh * 3 / 4));
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: #0a0a0a;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #card canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      touch-action: none;
+      pointer-events: none;
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      z-index: 10;
+      transition: opacity 0.4s ease;
+    }
+    #overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 24px; height: 24px;
+      margin-bottom: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-top-color: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .spinner.active { display: block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Right-side buttons */
+    .toolbar {
+      position: fixed;
+      bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .btn {
+      width: 44px; height: 44px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0;
+      outline: none;
+    }
+    .btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .btn.active {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn svg { width: 20px; height: 20px; }
+    .btn path { fill: rgba(255, 255, 255, 0.7); }
+    .btn.active path { fill: rgba(255, 255, 255, 0.95); }
+
+    #file-input { display: none; }
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="card">
+      <div id="overlay">
+        <div class="spinner" id="spinner"></div>
+        <span id="overlay-text">点击 ＋ 加载 .ply / .splat 文件</span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="toolbar">
+    <button class="btn" id="gyro-btn" style="display:none" aria-label="陀螺仪">
+      <svg viewBox="0 0 24 24">
+        <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/>
+      </svg>
+    </button>
+    <button class="btn" id="upload-btn" aria-label="上传文件">
+      <svg viewBox="0 0 24 24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+      </svg>
+    </button>
+  </div>
+
+  <input type="file" id="file-input" accept=".ply,.splat">
+  <script type="module" src="app.js"></script>
+</body>
+</html>

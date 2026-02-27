@@ -1,0 +1,10 @@
+# Local HTTPS server
+server.py
+cert.pem
+key.pem
+
+# Large model files (uploaded by user, not needed for deployment)
+*.ply
+
+# OS files
+.DS_Store
